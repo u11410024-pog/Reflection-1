@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100塊與魚掉水裡｜AI 時代下的人類直覺與生態擔憂 · 聽講隨筆</title>
+    <!-- 引入 Google Fonts：思源宋體、思源黑體、霞鶩文楷（手寫散文質感） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F9F6F0',       /* 溫潤再生米白紙 */
+                        paperDeep: '#F2ECE1',   /* 舊書頁深米色 */
+                        ink: '#2C2A29',         /* 深炭墨黑 */
+                        inkLight: '#5C5855',    /* 淺墨灰 */
+                        sage: '#5E7164',        /* 乾燥鼠尾草綠 */
+                        sageLight: '#EBF0EC',   /* 淡鼠尾草底色 */
+                        terracotta: '#B85D43',  /* 陶土橘紅（手寫批註/印章） */
+                        terracottaLight: '#FAF0EC',
+                        slateBlue: '#6B7F8E',   /* 靜謐灰藍（講者簡報旁註） */
+                        slateLight: '#EFF3F6',
+                        lineGray: '#E3DDD1'     /* 手帳橫線色 */
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        hand: ['"LXGW WenKai TC"', '"Noto Serif TC"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 再生紙張纖維與噪點質感 */
+        body {
+            background-color: #F9F6F0;
+            color: #2C2A29;
+            background-image: 
+                radial-gradient(rgba(94, 113, 100, 0.08) 1px, transparent 0),
+                radial-gradient(rgba(184, 93, 67, 0.05) 1px, transparent 0);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        /* 獨立書店手帳橫線紙效果 */
+        .journal-ruled {
+            background-image: linear-gradient(transparent 95%, #E3DDD1 95%);
+            background-size: 100% 2.15rem;
+            line-height: 2.15rem;
+        }
+
+        /* 半透明紙膠帶 (Washi Tape) 裝飾 */
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-1.5deg);
+            width: 110px;
+            height: 26px;
+            background-color: rgba(94, 113, 100, 0.25);
+            border-left: 1px dashed rgba(255,255,255,0.6);
+            border-right: 1px dashed rgba(255,255,255,0.6);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+        .washi-tape-terracotta {
+            background-color: rgba(184, 93, 67, 0.22);
+            transform: translateX(-50%) rotate(1.8deg);
+        }
+        .washi-tape-slate {
+            background-color: rgba(107, 127, 142, 0.24);
+            width: 88px;
+            height: 22px;
+            top: -10px;
+            transform: translateX(-50%) rotate(-2deg);
+        }
+
+        /* 郵戳印章邊框 */
+        .postmark-stamp {
+            border: 1.5px solid #B85D43;
+            color: #B85D43;
+            box-shadow: inset 0 0 0 1px rgba(184, 93, 67, 0.25);
+        }
+
+        /* 螢光筆畫線效果 */
+        .highlight-sage {
+            background: linear-gradient(180deg, transparent 58%, rgba(94, 113, 100, 0.22) 58%);
+            padding: 0 3px;
+        }
+        .highlight-terracotta {
+            background: linear-gradient(180deg, transparent 58%, rgba(184, 93, 67, 0.2) 58%);
+            padding: 0 3px;
+        }
+
+        /* 柔和浮現動畫 */
+        @keyframes softFadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-soft {
+            animation: softFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sage selection:text-paper">
+
+    <!-- 頂部極簡書籤導航列 -->
+    <nav class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-lineGray">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between text-xs sm:text-sm">
+            <a href="#" class="font-serif font-bold text-ink tracking-wider flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                <span>拾光手帳 · 2026.11.29</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-6 text-inkLight font-sans">
+                <a href="#chapter-1" class="hover:text-terracotta transition-colors">一、飯碗與真偽</a>
+                <a href="#chapter-2" class="hover:text-terracotta transition-colors">二、100塊與魚的拷問</a>
+                <a href="#chapter-3" class="hover:text-terracotta transition-colors">三、資料處理的敬意</a>
+                <a href="#epilogue" class="hover:text-terracotta transition-colors">尾聲 · 留痕</a>
+            </div>
+            <a href="#epilogue" class="px-3 py-1 rounded-full border border-sage text-sage hover:bg-sage hover:text-paper transition-colors text-xs font-medium">
+                寫下隨筆
+            </a>
+        </div>
+    </nav>
+
+    <!-- 1. 手帳封面頁首 (Editorial Header) -->
+    <header class="max-w-4xl mx-auto px-5 sm:px-8 pt-12 sm:pt-20 pb-12 sm:pb-16 border-b border-lineGray relative">
+        <!-- 頂部日期戳記與講座背景標註 -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div class="postmark-stamp inline-flex items-center gap-2 px-3.5 py-1 rounded-sm text-xs font-serif tracking-widest transform -rotate-1">
+                <span>POSTMARK · 2026.11.29 講座後隨筆</span>
+            </div>
+            <div class="text-xs text-slateBlue bg-slateLight/80 border border-slateBlue/25 px-3 py-1.5 rounded-full font-sans">
+                📎 講座背景：王禹翔《走一條沒被定義的路》（2026.11.25）
+            </div>
+        </div>
+
+        <!-- 主標題（使用者的真實心聲為核心） -->
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-ink leading-[1.3] tracking-tight mb-6">
+            100塊與魚掉水裡，<br>
+            <span class="text-terracotta">AI 時代下的人類直覺與生態擔憂</span>
+        </h1>
+
+        <!-- 開場白引言框（破題原文） -->
+        <div class="relative bg-[#FCFBF7] border border-lineGray rounded-xl p-6 sm:p-8 mt-8 shadow-[0_4px_20px_rgba(44,42,41,0.04)]">
+            <div class="washi-tape"></div>
+            <p class="font-hand text-lg sm:text-xl text-ink leading-relaxed">
+                「其實對 AI 還是有點害怕，不管是我的未來飯碗，還是整個環境……」
+            </p>
+            <p class="mt-4 text-sm sm:text-base text-inkLight font-sans leading-relaxed">
+                聽完一場關於地科人跨界資料科學的講座後，我在筆記本上寫下了這段最真實的心情。當工具越來越聰明、產出越來越快，我們究竟該擔心什麼？又該慶幸自己還擁有什麼？這是一篇從焦慮出發，最終走向清醒與生態反思的個人隨筆。
+            </p>
+        </div>
+    </header>
+
+    <!-- 主內容區：雙欄雜誌手帳排版（左側為手寫主角 65%，右側為講者簡報旁註 35%） -->
+    <main class="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-20 sm:space-y-28">
+
+        <!-- ========================================================= -->
+        <!-- 篇章一｜關於「未來的飯碗」：從焦慮到釋懷的轉折 -->
+        <!-- ========================================================= -->
+        <section id="chapter-1" class="scroll-mt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                
+                <!-- 左側主角（7欄）：使用者的手寫心得筆記 -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="font-serif text-sm font-bold tracking-widest text-sage uppercase">CHAPTER 01</span>
+                        <span class="h-px flex-1 bg-lineGray"></span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
+                        關於「未來的飯碗」：<br class="sm:hidden">從焦慮到釋懷的轉折
+                    </h2>
+
+                    <!-- 手寫筆記主卡片 -->
+                    <article class="relative bg-[#FCFBF7] border border-lineGray rounded-2xl p-6 sm:p-8 shadow-sm">
+                        <div class="flex items-center justify-between text-xs text-inkLight mb-4 pb-2 border-b border-dashed border-lineGray">
+                            <span class="font-hand">✍️ 我的筆記本 · 第一則心聲</span>
+                            <span class="text-sage font-medium">#判別真偽的價值</span>
+                        </div>
+                        
+                        <div class="journal-ruled font-hand text-lg sm:text-xl text-ink space-y-4">
+                            <p>
+                                一開始，我對 AI 確實抱著不少恐懼——擔心未來畢業後找不到工作，擔心自己學的東西會不會很快被演算法取代。
+                            </p>
+                            <p>
+                                但聽完這場講座後，我反而覺得：<span class="highlight-sage font-bold">「找工作應該不用太擔心！因為 AI 會出錯 (?-?)，它產出的答案，還是需要具備專業背景的我們去判別真偽。」</span>
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-lineGray/70 text-sm text-inkLight leading-relaxed font-sans">
+                            原來，AI 時代並不是「不需要人」，而是把人的角色從單純的執行者，推向了<strong>「最後一道防線的把關者」</strong>。當機器能一秒生成百行程式碼或報告時，真正稀缺的，是看出「哪裡不對勁」的專業直覺。
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 右側旁註（5欄）：講者簡報印證卡片（可折疊展開細節） -->
+                <aside class="lg:col-span-5 lg:mt-14">
+                    <div class="relative bg-slateLight/65 border border-slateBlue/30 rounded-xl p-5 sm:p-6 shadow-sm">
+                        <div class="washi-tape washi-tape-slate"></div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold tracking-wider text-slateBlue uppercase flex items-center gap-1.5">
+                                <span>📌 講者簡報旁註 · 印證</span>
+                            </span>
+                            <span class="text-[11px] text-slateBlue/80 font-serif">Slide 17 / 22</span>
+                        </div>
+                        
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-ink mb-2">
+                            「東西能跑 ≠ 產出合理 ≠ 結果正確」
+                        </h3>
+                        <p class="text-xs sm:text-sm text-inkLight leading-relaxed mb-4">
+                            王禹翔講者在「AI 來了，是明燈還是迷霧？」單元中分享了一個經典實務案例：
+                        </p>
+
+                        <!-- 摺疊細節區 -->
+                        <div class="bg-paper/90 rounded-lg p-3.5 border border-slateBlue/20 text-xs sm:text-sm text-ink space-y-2">
+                            <p class="font-medium text-slateBlue">📍 案例：請 AI 把店舖地址轉經緯度</p>
+                            <p class="text-inkLight leading-relaxed">
+                                AI 很乖地呼叫 API 交出座標，程式完全沒報錯；但把結果畫在地圖上才發現——<strong>好幾間不同的店舖，竟然全部疊在同一個座標點上！</strong>
+                            </p>
+                            <div id="aside-detail-1" class="hidden pt-2 border-t border-dashed border-lineGray text-inkLight leading-relaxed">
+                                因為原始地址品質不佳，AI 缺乏對真實地理空間的常識，不會主動懷疑「店舖怎麼可能重疊」。這正印證了：<strong>對實體世界與時空資料「合不合理」的直覺，是地科人骨子裡無可取代的優勢。</strong>
+                            </div>
+                        </div>
+
+                        <button onclick="toggleAside('aside-detail-1', this)" class="mt-3 text-xs font-medium text-slateBlue hover:text-ink underline underline-offset-4 transition-colors">
+                            + 展開講者完整洞察
+                        </button>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 篇章二｜關於「整個生態的悲觀」：100塊與魚的靈魂拷問（核心亮點） -->
+        <!-- ========================================================= -->
+        <section id="chapter-2" class="scroll-mt-20">
+            <div class="max-w-3xl mx-auto">
+                <!-- 篇章標題 -->
+                <div class="text-center mb-8 space-y-3">
+                    <span class="font-serif text-sm font-bold tracking-widest text-terracotta uppercase">CHAPTER 02 · CORE REFLECTION</span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-ink">
+                        關於「整個生態的悲觀」：<br>100塊與魚的靈魂拷問
+                    </h2>
+                    <p class="font-hand text-base sm:text-lg text-inkLight max-w-xl mx-auto">
+                        「雖然人類的飯碗或許不用太擔心，但對於整個生態環境，我的態度卻是悲觀的……」
+                    </p>
+                </div>
+
+                <!-- 互動控制列 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-paperDeep/90 border border-lineGray px-4 py-3 rounded-t-2xl">
+                    <div class="flex items-center gap-2 text-xs text-inkLight">
+                        <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+                        <span class="font-serif font-bold text-ink">實測對話手帳 · 與 ChatGPT 的交鋒</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleRedNotes()" id="btn-toggle-notes" class="px-3 py-1.5 rounded-lg bg-terracottaLight border border-terracotta/40 text-terracotta text-xs font-medium hover:bg-terracotta hover:text-paper transition-colors">
+                            ✍️ 隱藏紅字批註
+                        </button>
+                        <button onclick="stepDialogue()" id="btn-step-dialogue" class="px-3 py-1.5 rounded-lg bg-sage text-paper text-xs font-medium hover:opacity-90 transition-opacity">
+                            📖 逐句重溫 (<span id="dialogue-progress">6/6</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 手帳對話本主體 -->
+                <div class="relative bg-[#FCFBF7] border-x border-b border-lineGray rounded-b-2xl p-6 sm:p-10 shadow-[0_8px_30px_rgba(44,42,41,0.05)] space-y-6">
+                    
+                    <!-- 第 1 句：User 提問 -->
+                    <div class="dialogue-item flex flex-col items-end">
+                        <span class="text-[11px] text-inkLight mb-1 mr-1 font-sans">我（提問者）</span>
+                        <div class="bg-paperDeep border border-lineGray text-ink px-5 py-3 rounded-2xl rounded-tr-sm max-w-[85%] font-hand text-base sm:text-lg shadow-xs">
+                            100塊跟魚掉水裡你救誰
+                        </div>
+                    </div>
+
+                    <!-- 第 2 句：ChatGPT 回答 1 -->
+                    <div class="dialogue-item flex flex-col items-start">
+                        <span class="text-[11px] text-slateBlue mb-1 ml-1 font-sans">ChatGPT</span>
+                        <div class="bg-white border border-lineGray text-ink px-5 py-3.5 rounded-2xl rounded-tl-sm max-w-[88%] font-sans text-sm sm:text-base leading-relaxed shadow-xs">
+                            救魚啊，100塊又不會溺水。<br>
+                            <span class="text-inkLight">等等........你是不是想看我會不會說「救 100塊，魚可以再釣」？</span>
+                        </div>
+                    </div>
+
+                    <!-- 第 3 句：手寫紅字批註 1 -->
+                    <div class="dialogue-item red-note-box relative mx-2 sm:mx-8 my-3 p-4 sm:p-5 rounded-xl bg-terracottaLight/90 border-l-4 border-terracotta transform -rotate-[0.6deg] shadow-xs">
+                        <div class="text-xs font-bold text-terracotta tracking-wider mb-1 flex items-center gap-1.5">
+                            <span>✒️ 手寫紅字批註 I</span>
+                        </div>
+                        <p class="font-hand text-base sm:text-lg text-terracotta font-bold leading-relaxed">
+                            「像 ChatGPT，它根本沒有考慮到其他生物，僅站在人類視角下。」
+                        </p>
+                    </div>
+
+                    <!-- 第 4 句：User 追問 -->
+                    <div class="dialogue-item flex flex-col items-end">
+                        <span class="text-[11px] text-inkLight mb-1 mr-1 font-sans">我（追問）</span>
+                        <div class="bg-paperDeep border border-lineGray text-ink px-5 py-3 rounded-2xl rounded-tr-sm max-w-[85%] font-hand text-base sm:text-lg shadow-xs">
+                            魚不是要活在水裡嗎
+                        </div>
+                    </div>
+
+                    <!-- 第 5 句：ChatGPT 回答 2 -->
+                    <div class="dialogue-item flex flex-col items-start">
+                        <span class="text-[11px] text-slateBlue mb-1 ml-1 font-sans">ChatGPT</span>
+                        <div class="bg-white border border-lineGray text-ink px-5 py-3.5 rounded-2xl rounded-tl-sm max-w-[88%] font-sans text-sm sm:text-base leading-relaxed shadow-xs">
+                            對欸！魚本來就活在水裡，所以根本不用救牠。<br>
+                            那我應該救100塊，魚就讓牠繼續待在水裡。<br>
+                            <span class="text-inkLight">你這題根本是陷阱題！</span>
+                        </div>
+                    </div>
+
+                    <!-- 第 6 句：手寫紅字批註 2（震撼結語） -->
+                    <div class="dialogue-item red-note-box relative mx-2 sm:mx-8 mt-4 p-5 rounded-xl bg-terracotta text-paper transform rotate-[0.6deg] shadow-md">
+                        <div class="flex items-center justify-between text-xs opacity-90 mb-1.5">
+                            <span class="font-bold tracking-wider">✒️ 手寫紅字批註 II · 震撼反思</span>
+                            <span>#生態警訊</span>
+                        </div>
+                        <p class="font-hand text-lg sm:text-xl font-bold leading-relaxed">
+                            「這很恐怖耶——它順著人類的邏輯轉彎，卻缺乏對自然生態最基本的常識與敬畏。」
+                        </p>
+                    </div>
+
+                    <!-- 散文式深層總結 -->
+                    <div class="pt-6 mt-6 border-t border-dashed border-lineGray text-sm sm:text-base text-inkLight font-sans leading-relaxed space-y-3">
+                        <p>
+                            這段看似幽默的對話，背後其實藏著令人背脊發涼的真相：AI 沒有生命經驗，它不知道魚離不開水，也不在乎溪流與海洋的存亡。它的演算核心是<strong>「迎合人類的對話邏輯」</strong>——你問它救誰，它就先揣摩人類是不是想聽「魚可以再釣」（把自然萬物視為可再生的資源）；被點破後，又立刻順著你的話轉彎。
+                        </p>
+                        <p class="text-ink font-medium">
+                            當未來的決策越來越依賴 AI，如果沒有具備生態倫理與自然科學素養的人類在旁把關，整個自然環境的聲音，恐怕都會在演算法的「人類中心視角」裡被無聲抹去。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 篇章三｜關於「資料處理的敬意」：走進幕後的苦工與心血 -->
+        <!-- ========================================================= -->
+        <section id="chapter-3" class="scroll-mt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                
+                <!-- 左側旁註（5欄）：講者簡報印證（交錯排版增加閱讀節奏） -->
+                <aside class="lg:col-span-5 order-2 lg:order-1 lg:mt-14">
+                    <div class="relative bg-slateLight/65 border border-slateBlue/30 rounded-xl p-5 sm:p-6 shadow-sm">
+                        <div class="washi-tape washi-tape-slate"></div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold tracking-wider text-slateBlue uppercase">
+                                📌 講者簡報旁註 · 幕後日常
+                            </span>
+                            <span class="text-[11px] text-slateBlue/80 font-serif">Slide 09 & 11</span>
+                        </div>
+                        
+                        <h3 class="font-serif font-bold text-base sm:text-lg text-ink mb-2">
+                            光鮮圖表背後的「洗資料」硬功夫
+                        </h3>
+                        <p class="text-xs sm:text-sm text-inkLight leading-relaxed mb-3">
+                            王禹翔講者揭開了資料人真實的工作流水線：
+                        </p>
+
+                        <!-- 流程小標籤 -->
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs mb-4">
+                            <span class="px-2.5 py-1 rounded bg-paper border border-lineGray text-inkLight">接需求</span>
+                            <span class="text-slateBlue">→</span>
+                            <span class="px-2.5 py-1 rounded bg-sage text-paper font-bold shadow-xs">洗資料（最耗時）</span>
+                            <span class="text-slateBlue">→</span>
+                            <span class="px-2.5 py-1 rounded bg-paper border border-lineGray text-inkLight">看排程</span>
+                            <span class="text-slateBlue">→</span>
+                            <span class="px-2.5 py-1 rounded bg-paper border border-lineGray text-inkLight">寫程式</span>
+                            <span class="text-slateBlue">→</span>
+                            <span class="px-2.5 py-1 rounded bg-paper border border-lineGray text-inkLight">畫圖表</span>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-inkLight leading-relaxed">
+                            無論是地科的衛星遙測、地震測報，還是生態學的野外採樣，從「實地觀測」到「乾淨可用的數據」，每一個缺失值與雜訊的排除，都是研究人員親手一點一滴打磨出來的。
+                        </p>
+                    </div>
+                </aside>
+
+                <!-- 右側主角（7欄）：使用者的手寫心得筆記 -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="font-serif text-sm font-bold tracking-widest text-sage uppercase">CHAPTER 03</span>
+                        <span class="h-px flex-1 bg-lineGray"></span>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-snug">
+                        關於「資料處理的敬意」：<br class="sm:hidden">走進幕後的苦工與心血
+                    </h2>
+
+                    <article class="relative bg-[#FCFBF7] border border-lineGray rounded-2xl p-6 sm:p-8 shadow-sm">
+                        <div class="washi-tape washi-tape-terracotta"></div>
+                        <div class="flex items-center justify-between text-xs text-inkLight mb-4 pb-2 border-b border-dashed border-lineGray">
+                            <span class="font-hand">✍️ 我的筆記本 · 寫在最後的感觸</span>
+                            <span class="text-terracotta font-medium">#好費力與心血</span>
+                        </div>
+                        
+                        <div class="journal-ruled font-hand text-lg sm:text-xl text-ink space-y-4">
+                            <p>
+                                「我另一個深刻的心得是：<span class="highlight-terracotta font-bold">資料處理真的好難！</span>非常佩服每一位專家們，背後真的好費力與心血。」
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-lineGray/70 text-sm text-inkLight leading-relaxed font-sans space-y-3">
+                            <p>
+                                過去我們在課本或新聞上看到的漂亮預測模型、精準的地圖視覺化，往往只呈現了最後 10% 的成果。聽完講座才真正體會到，前面 90% 看不見的「資料前處理」，需要多少耐心去核對異常、理解物理意義、甚至一人身兼多工地反覆除錯。
+                            </p>
+                            <p class="text-ink font-medium">
+                                這份敬意也提醒了我：在這個追求一鍵生成的時代，願意蹲下來好好整理資料、親手驗證每一個細節的人，才真正擁有與真實世界對話的底氣。
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 尾聲｜講座留痕小角落（互動書籤與個人筆記區） -->
+        <!-- ========================================================= -->
+        <section id="epilogue" class="scroll-mt-20 pt-8 border-t border-lineGray">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-10 space-y-2">
+                    <span class="font-serif text-xs font-bold tracking-widest text-sage uppercase">EPILOGUE · LEAVE YOUR TRACE</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">尾聲｜講座留痕小角落</h2>
+                    <p class="text-sm text-inkLight">把講者送給我們的四個航向化作書籤，並在下方寫下屬於你的下一段思考隨筆。</p>
+                </div>
+
+                <!-- 講者四個關鍵字書籤小卡（低調典雅收束） -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-10">
+                    <div class="bg-paperDeep/80 border border-lineGray rounded-xl p-4 text-center hover:border-sage transition-colors">
+                        <div class="text-xs font-serif text-slateBlue mb-1">01 · WAYPOINTS</div>
+                        <div class="font-serif font-bold text-lg text-ink">軌跡</div>
+                        <p class="text-xs text-inkLight mt-1">走過的每一步，都是未來的養分</p>
+                    </div>
+                    <div class="bg-paperDeep/80 border border-lineGray rounded-xl p-4 text-center hover:border-sage transition-colors">
+                        <div class="text-xs font-serif text-slateBlue mb-1">02 · IDENTITY</div>
+                        <div class="font-serif font-bold text-lg text-ink">定位</div>
+                        <p class="text-xs text-inkLight mt-1">看懂自然規律與時空變化的直覺</p>
+                    </div>
+                    <div class="bg-paperDeep/80 border border-lineGray rounded-xl p-4 text-center hover:border-sage transition-colors">
+                        <div class="text-xs font-serif text-slateBlue mb-1">03 · AI ERA</div>
+                        <div class="font-serif font-bold text-lg text-ink">導航</div>
+                        <p class="text-xs text-inkLight mt-1">不被 AI 牽著走，做判別真偽的人</p>
+                    </div>
+                    <div class="bg-paperDeep/80 border border-lineGray rounded-xl p-4 text-center hover:border-sage transition-colors">
+                        <div class="text-xs font-serif text-slateBlue mb-1">04 · ACTION</div>
+                        <div class="font-serif font-bold text-lg text-ink">留痕</div>
+                        <p class="text-xs text-inkLight mt-1">親自探索、記錄過程，保留自主權</p>
+                    </div>
+                </div>
+
+                <!-- 橫線筆記區（支援 localStorage 自動儲存與一鍵複製） -->
+                <div class="relative bg-[#FCFBF7] border border-lineGray rounded-2xl p-6 sm:p-8 shadow-sm">
+                    <div class="washi-tape"></div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <label for="personal-journal" class="font-serif font-bold text-lg text-ink flex items-center gap-2">
+                            <span>🖋️ 寫下你的下一段隨筆</span>
+                        </label>
+                        <span id="save-indicator" class="text-xs text-sage font-sans opacity-80">
+                            內容將自動暫存於此瀏覽器手帳中
+                        </span>
+                    </div>
+
+                    <textarea 
+                        id="personal-journal" 
+                        rows="5" 
+                        oninput="autoSaveJournal()"
+                        class="w-full journal-ruled bg-transparent border-y border-lineGray py-2 px-1 font-hand text-base sm:text-lg text-ink focus:outline-none focus:border-sage resize-none placeholder:text-inkLight/50"
+                        placeholder="在這裡寫下你對 AI 的疑問、某個生態觀察，或今天想留下的任何思辨痕跡……"
+                    ></textarea>
+
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="clearJournal()" class="text-xs text-inkLight hover:text-terracotta transition-colors">
+                            清空重寫
+                        </button>
+                        <div class="flex items-center gap-2.5">
+                            <span id="copy-toast" class="text-xs text-terracotta font-medium opacity-0 transition-opacity">
+                                ✨ 已複製到剪貼簿！
+                            </span>
+                            <button onclick="copyJournalText()" class="px-4 py-2 rounded-lg bg-ink text-paper hover:bg-sage text-xs sm:text-sm font-medium transition-colors shadow-xs">
+                                📋 複製這段隨筆
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="border-t border-lineGray bg-paperDeep/60 py-8 px-5 text-center text-xs text-inkLight font-sans">
+        <div class="max-w-3xl mx-auto space-y-1.5">
+            <p class="font-serif font-bold text-ink">《100塊與魚掉水裡，AI 時代下的人類直覺與生態擔憂》</p>
+            <p>聽講隨筆與手寫思考記錄 · 講座參考：王禹翔《走一條沒被定義的路》(2026.11.25)</p>
+        </div>
+    </footer>
+
+    <!-- 互動腳本 -->
+    <script>
+        // 1. 旁註卡片折疊切換
+        function toggleAside(id, btn) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const isHidden = el.classList.contains('hidden');
+            if (isHidden) {
+                el.classList.remove('hidden');
+                el.classList.add('animate-soft');
+                btn.textContent = '− 收起講者完整洞察';
+            } else {
+                el.classList.add('hidden');
+                btn.textContent = '+ 展開講者完整洞察';
+            }
+        }
+
+        // 2. 篇章二：紅字批註顯示／隱藏切換
+        let showRedNotes = true;
+        function toggleRedNotes() {
+            showRedNotes = !showRedNotes;
+            const notes = document.querySelectorAll('.red-note-box');
+            const btn = document.getElementById('btn-toggle-notes');
+            notes.forEach(note => {
+                if (showRedNotes) {
+                    note.classList.remove('hidden');
+                    note.classList.add('animate-soft');
+                } else {
+                    note.classList.add('hidden');
+                }
+            });
+            btn.textContent = showRedNotes ? '✍️ 隱藏紅字批註' : '✍️ 顯示紅字批註';
+        }
+
+        // 3. 篇章二：對話逐句重溫互動
+        let dialogueStep = 6;
+        const maxDialogueSteps = 6;
+        function stepDialogue() {
+            const items = document.querySelectorAll('.dialogue-item');
+            if (dialogueStep >= maxDialogueSteps) {
+                dialogueStep = 1; // 從第一句重新開始
+            } else {
+                dialogueStep++;
+            }
+
+            items.forEach((item, idx) => {
+                // 若為紅字批註且目前設定為隱藏，則保持隱藏
+                if (item.classList.contains('red-note-box') && !showRedNotes) {
+                    item.classList.add('hidden');
+                    return;
+                }
+                if (idx < dialogueStep) {
+                    item.classList.remove('hidden');
+                    if (idx === dialogueStep - 1) {
+                        item.classList.add('animate-soft');
+                    }
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+
+            const btn = document.getElementById('btn-step-dialogue');
+            if (dialogueStep >= maxDialogueSteps) {
+                btn.innerHTML = `↻ 重新逐句翻閱 (<span id="dialogue-progress">${dialogueStep}/${maxDialogueSteps}</span>)`;
+            } else {
+                btn.innerHTML = `📖 下一句 (<span id="dialogue-progress">${dialogueStep}/${maxDialogueSteps}</span>)`;
+            }
+        }
+
+        // 4. 尾聲：個人隨筆 localStorage 自動儲存與複製
+        const STORAGE_KEY = 'off_the_map_personal_journal_2026';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    document.getElementById('personal-journal').value = saved;
+                }
+            } catch (e) {
+                // 忽略無痕模式或 iFrame 限制
+            }
+        });
+
+        function autoSaveJournal() {
+            const val = document.getElementById('personal-journal').value;
+            const indicator = document.getElementById('save-indicator');
+            try {
+                localStorage.setItem(STORAGE_KEY, val);
+                indicator.textContent = '✓ 已自動儲存於本機手帳';
+            } catch (e) {
+                indicator.textContent = '編輯中（可點擊右下角複製保存）';
+            }
+        }
+
+        function clearJournal() {
+            const textarea = document.getElementById('personal-journal');
+            textarea.value = '';
+            autoSaveJournal();
+        }
+
+        function copyJournalText() {
+            const textarea = document.getElementById('personal-journal');
+            const textToCopy = textarea.value.trim() || '「其實對 AI 還是有點害怕，不管是我的未來飯碗，還是整個環境……但因為 AI 會出錯，還是需要我們去判別真偽。」—— 2026.11.29 聽講隨筆';
+            
+            const temp = document.createElement('textarea');
+            temp.value = textToCopy;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('copy-toast');
+                toast.classList.remove('opacity-0');
+                setTimeout(() => toast.classList.add('opacity-0'), 2400);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(temp);
+        }
+    </script>
+</body>
+</html>
